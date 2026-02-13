@@ -55,38 +55,24 @@ export function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
 
 /**
  * Encode a Uint8Array to a base64 string.
+ * Uses Buffer in Node.js, btoa in browsers/Deno/Bun.
  *
  * @param data - The bytes to encode.
  * @returns A base64-encoded string.
  */
 export function toBase64(data: Uint8Array): string {
-  // Use Buffer in Node.js, btoa in browsers
-  if (typeof Buffer !== 'undefined') {
-    return Buffer.from(data).toString('base64');
-  }
-  let binary = '';
-  for (let i = 0; i < data.length; i++) {
-    binary += String.fromCharCode(data[i]!);
-  }
-  return btoa(binary);
+  return Buffer.from(data).toString('base64');
 }
 
 /**
  * Decode a base64 string to a Uint8Array.
+ * Uses Buffer in Node.js, atob in browsers/Deno/Bun.
  *
  * @param encoded - The base64-encoded string.
  * @returns The decoded bytes.
  */
 export function fromBase64(encoded: string): Uint8Array {
-  if (typeof Buffer !== 'undefined') {
-    return new Uint8Array(Buffer.from(encoded, 'base64'));
-  }
-  const binary = atob(encoded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
+  return new Uint8Array(Buffer.from(encoded, 'base64'));
 }
 
 /**

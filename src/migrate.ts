@@ -20,7 +20,7 @@ import type {
 } from './types.js';
 import { fingerprint } from './hash.js';
 import { sign } from './sign.js';
-import { assertBytes, concatBytes, utf8ToBytes } from './utils.js';
+import { assertBytes, concatBytes, constantTimeEqual, utf8ToBytes } from './utils.js';
 
 /**
  * Upgrade an existing Ed25519 key pair to a hybrid identity.
@@ -63,18 +63,7 @@ export async function upgradeKey(existingKey: Ed25519KeyPair): Promise<UpgradedK
 
   // Verify the public key matches the secret key
   const derivedPub = ed25519.getPublicKey(secretKey);
-  let pubMatch = true;
-  if (derivedPub.length !== existingKey.publicKey.length) {
-    pubMatch = false;
-  } else {
-    for (let i = 0; i < derivedPub.length; i++) {
-      if (derivedPub[i] !== existingKey.publicKey[i]) {
-        pubMatch = false;
-        break;
-      }
-    }
-  }
-  if (!pubMatch) {
+  if (!constantTimeEqual(derivedPub, existingKey.publicKey)) {
     throw new Error('Ed25519 public key does not match secret key');
   }
 

@@ -142,15 +142,14 @@ export function exportKey(identity: Identity, format: KeyExportFormat = 'base64'
   const combined = concatBytes(...parts);
 
   let data: string;
-  if (format === 'base64') {
-    data = toBase64(combined);
-  } else if (format === 'hex') {
+  if (format === 'hex') {
     let hex = '';
     for (let i = 0; i < combined.length; i++) {
       hex += combined[i]!.toString(16).padStart(2, '0');
     }
     data = hex;
   } else {
+    // base64 (default) and raw both use base64 for serialization
     data = toBase64(combined);
   }
 

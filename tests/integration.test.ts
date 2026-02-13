@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { ed25519 } from '@noble/curves/ed25519.js';
 import { crypto } from '../src/crypto.js';
 import { utf8ToBytes } from '../src/utils.js';
 
@@ -128,6 +129,15 @@ describe('integration', () => {
       const fp = crypto.fingerprint(key);
       expect(fp).toMatch(/^[0-9a-f]{64}$/);
     });
+
+    it('should compute multi-key fingerprints via facade', () => {
+      const key1 = crypto.randomBytes(32);
+      const key2 = crypto.randomBytes(32);
+      const fp = crypto.fingerprint(key1, key2);
+      expect(fp).toMatch(/^[0-9a-f]{64}$/);
+      // Different from individual fingerprints
+      expect(fp).not.toBe(crypto.fingerprint(key1));
+    });
   });
 
   describe('PQC-only mode', () => {
@@ -190,6 +200,24 @@ describe('integration', () => {
         ciphertext: new Uint8Array(encrypted.ciphertext.length).fill(0),
       };
       await expect(crypto.decrypt(tampered, identity.privateKey)).rejects.toThrow('Decryption failed');
+    });
+  });
+
+  describe('key upgrade via facade', () => {
+    it('should upgrade Ed25519 keys through the crypto facade', async () => {
+      const ed25519Keys = ed25519.keygen();
+      const upgraded = await crypto.upgradeKey({
+        publicKey: ed25519Keys.publicKey,
+        secretKey: ed25519Keys.secretKey,
+      });
+
+      expect(upgraded.identity.algorithm).toBe('hybrid-pqc-v1');
+      expect(upgraded.identity.publicKey.classical.signing).toEqual(ed25519Keys.publicKey);
+
+      // Verify the upgraded key can sign and verify
+      const signed = await crypto.sign('upgraded', upgraded.identity.privateKey);
+      const result = await crypto.verify(signed, upgraded.identity.publicKey);
+      expect(result.valid).toBe(true);
     });
   });
 });

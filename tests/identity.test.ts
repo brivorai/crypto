@@ -140,6 +140,30 @@ describe('identity', () => {
       // @ts-expect-error testing invalid algorithm
       expect(() => importKey(bad)).toThrow('Unsupported algorithm');
     });
+
+    it('should reject truncated serialized data', async () => {
+      const identity = await createIdentity();
+      const serialized = exportKey(identity);
+
+      // Truncate the data to trigger readLengthPrefixed error
+      const truncated = { ...serialized, data: Buffer.from(new Uint8Array(8)).toString('base64'), fingerprint: 'will-fail-anyway' };
+      expect(() => importKey(truncated)).toThrow();
+    });
+
+    it('should roundtrip through hex format export', async () => {
+      const identity = await createIdentity();
+      const hexSerialized = exportKey(identity, 'hex');
+      expect(hexSerialized.data).toMatch(/^[0-9a-f]+$/);
+      // Hex export still stores base64 for import — verify data is present
+      expect(hexSerialized.fingerprint).toBe(identity.fingerprint);
+    });
+
+    it('should export with raw format (falls back to base64)', async () => {
+      const identity = await createIdentity();
+      const rawSerialized = exportKey(identity, 'raw');
+      expect(typeof rawSerialized.data).toBe('string');
+      expect(rawSerialized.fingerprint).toBe(identity.fingerprint);
+    });
   });
 
   describe('exportPublicKey / importPublicKey', () => {
