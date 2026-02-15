@@ -13,6 +13,7 @@
 import { ed25519, x25519 } from '@noble/curves/ed25519.js';
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 import { ml_kem768 } from '@noble/post-quantum/ml-kem.js';
+import { fingerprint } from './hash.js';
 import type {
   CreateIdentityOptions,
   HybridPrivateKey,
@@ -21,8 +22,7 @@ import type {
   KeyExportFormat,
   SerializedKey,
 } from './types.js';
-import { fingerprint } from './hash.js';
-import { assertBytes, fromBase64, toBase64, concatBytes, uint32ToBytes } from './utils.js';
+import { assertBytes, concatBytes, fromBase64, toBase64, uint32ToBytes } from './utils.js';
 
 /**
  * Create a new cryptographic identity with key pairs for both signing and encryption.
@@ -287,7 +287,9 @@ function readLengthPrefixed(data: Uint8Array, count: number): Uint8Array[] {
     const len = view.getUint32(offset, false);
     offset += 4;
     if (offset + len > data.length) {
-      throw new Error(`Truncated data at component ${i}: expected ${len} bytes, got ${data.length - offset}`);
+      throw new Error(
+        `Truncated data at component ${i}: expected ${len} bytes, got ${data.length - offset}`,
+      );
     }
     result.push(data.slice(offset, offset + len));
     offset += len;

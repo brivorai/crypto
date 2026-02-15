@@ -16,10 +16,16 @@
  * @module
  */
 
-import { encrypt, decrypt } from './encrypt.js';
-import { hash, fingerprint as computeFingerprint } from './hash.js';
-import { createIdentity, exportKey, importKey, exportPublicKey, importPublicKey } from './identity.js';
-import { rotateKeys, deriveKey } from './keys.js';
+import { decrypt, encrypt } from './encrypt.js';
+import { fingerprint as computeFingerprint, hash } from './hash.js';
+import {
+  createIdentity,
+  exportKey,
+  exportPublicKey,
+  importKey,
+  importPublicKey,
+} from './identity.js';
+import { deriveKey, rotateKeys } from './keys.js';
 import { upgradeKey } from './migrate.js';
 import { sign, verify } from './sign.js';
 import type {
@@ -115,7 +121,11 @@ export const crypto = {
    * Encrypt data for a recipient.
    * @see {@link encrypt}
    */
-  encrypt(data: Uint8Array | string, recipientPublicKey: HybridPublicKey, options?: EncryptOptions): Promise<EncryptedPayload> {
+  encrypt(
+    data: Uint8Array | string,
+    recipientPublicKey: HybridPublicKey,
+    options?: EncryptOptions,
+  ): Promise<EncryptedPayload> {
     return encrypt(data, recipientPublicKey, options);
   },
 
@@ -133,7 +143,11 @@ export const crypto = {
    * Sign data with your private key.
    * @see {@link sign}
    */
-  sign(data: Uint8Array | string, privateKey: HybridPrivateKey, options?: SignOptions): Promise<SignedPayload> {
+  sign(
+    data: Uint8Array | string,
+    privateKey: HybridPrivateKey,
+    options?: SignOptions,
+  ): Promise<SignedPayload> {
     return sign(data, privateKey, options);
   },
 

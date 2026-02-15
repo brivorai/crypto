@@ -10,8 +10,20 @@
 
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
-import type { HybridPrivateKey, HybridPublicKey, SignedPayload, SignOptions, VerifyResult } from './types.js';
-import { assertBytes, concatBytes, constantTimeEqual, utf8ToBytes, uint32ToBytes } from './utils.js';
+import type {
+  HybridPrivateKey,
+  HybridPublicKey,
+  SignedPayload,
+  SignOptions,
+  VerifyResult,
+} from './types.js';
+import {
+  assertBytes,
+  concatBytes,
+  constantTimeEqual,
+  uint32ToBytes,
+  utf8ToBytes,
+} from './utils.js';
 
 /**
  * Sign data using hybrid post-quantum signatures.
@@ -132,7 +144,10 @@ function verifyHybrid(payload: SignedPayload, publicKey?: HybridPublicKey): Veri
   if (publicKey) {
     const expectedClassical = publicKey.classical.signing;
     const expectedPqc = publicKey.pqc.signing;
-    if (!constantTimeEqual(classicalPub, expectedClassical) || !constantTimeEqual(pqcPub, expectedPqc)) {
+    if (
+      !constantTimeEqual(classicalPub, expectedClassical) ||
+      !constantTimeEqual(pqcPub, expectedPqc)
+    ) {
       return { valid: false, data: payload.data };
     }
   }

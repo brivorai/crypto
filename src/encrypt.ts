@@ -11,10 +11,15 @@
  */
 
 import { x25519 } from '@noble/curves/ed25519.js';
-import { sha256 } from '@noble/hashes/sha2.js';
 import { hkdf } from '@noble/hashes/hkdf.js';
+import { sha256 } from '@noble/hashes/sha2.js';
 import { ml_kem768 } from '@noble/post-quantum/ml-kem.js';
-import type { EncryptedPayload, EncryptOptions, HybridPrivateKey, HybridPublicKey } from './types.js';
+import type {
+  EncryptedPayload,
+  EncryptOptions,
+  HybridPrivateKey,
+  HybridPublicKey,
+} from './types.js';
 import { assertBytes, concatBytes, getSubtleCrypto, randomBytes, utf8ToBytes } from './utils.js';
 
 /** HKDF info string for key derivation. */
@@ -85,8 +90,18 @@ export async function encrypt(
   // Step 4: AES-256-GCM symmetric encryption
   const nonce = randomBytes(12);
   const subtle = getSubtleCrypto();
-  const aesKey = await subtle.importKey('raw', toArrayBuffer(combinedSecret), { name: 'AES-GCM' }, false, ['encrypt']);
-  const encrypted = await subtle.encrypt({ name: 'AES-GCM', iv: toArrayBuffer(nonce) }, aesKey, toArrayBuffer(plaintext));
+  const aesKey = await subtle.importKey(
+    'raw',
+    toArrayBuffer(combinedSecret),
+    { name: 'AES-GCM' },
+    false,
+    ['encrypt'],
+  );
+  const encrypted = await subtle.encrypt(
+    { name: 'AES-GCM', iv: toArrayBuffer(nonce) },
+    aesKey,
+    toArrayBuffer(plaintext),
+  );
 
   return {
     version: 1,
@@ -149,7 +164,13 @@ export async function decrypt(
 
   // Step 4: AES-256-GCM symmetric decryption
   const subtle = getSubtleCrypto();
-  const aesKey = await subtle.importKey('raw', toArrayBuffer(combinedSecret), { name: 'AES-GCM' }, false, ['decrypt']);
+  const aesKey = await subtle.importKey(
+    'raw',
+    toArrayBuffer(combinedSecret),
+    { name: 'AES-GCM' },
+    false,
+    ['decrypt'],
+  );
 
   try {
     const decrypted = await subtle.decrypt(

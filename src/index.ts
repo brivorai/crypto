@@ -13,52 +13,50 @@
 
 // Main facade (primary API)
 export { crypto } from './crypto.js';
-
+export { decrypt, encrypt } from './encrypt.js';
+export { fingerprint, hash } from './hash.js';
 // Individual modules (for tree-shaking)
-export { createIdentity, exportKey, importKey, exportPublicKey, importPublicKey } from './identity.js';
-export { encrypt, decrypt } from './encrypt.js';
-export { sign, verify } from './sign.js';
-export { rotateKeys, deriveKey } from './keys.js';
+export {
+  createIdentity,
+  exportKey,
+  exportPublicKey,
+  importKey,
+  importPublicKey,
+} from './identity.js';
+export { deriveKey, rotateKeys } from './keys.js';
 export { upgradeKey } from './migrate.js';
-export { hash, fingerprint } from './hash.js';
-export { randomBytes, constantTimeEqual } from './utils.js';
-
+export { sign, verify } from './sign.js';
 // Types
 export type {
-  // Algorithm identifiers
-  HybridAlgorithm,
-  EncryptionAlgorithm,
-  SignatureAlgorithm,
-  HashAlgorithm,
-  KeyExportFormat,
-
-  // Key types
-  HybridPublicKey,
-  HybridPrivateKey,
-  PqcPublicKey,
-  PqcPrivateKey,
-  ClassicalPublicKey,
   ClassicalPrivateKey,
-
-  // Identity
-  Identity,
+  ClassicalPublicKey,
   CreateIdentityOptions,
-
-  // Payloads
-  EncryptedPayload,
-  EncryptOptions,
-  SignedPayload,
-  SignOptions,
-  VerifyResult,
-
   // Key management
   DerivedKey,
-  KeyRotationResult,
-
   // Migration
   Ed25519KeyPair,
-  UpgradedKey,
-
+  // Payloads
+  EncryptedPayload,
+  EncryptionAlgorithm,
+  EncryptOptions,
+  HashAlgorithm,
+  // Algorithm identifiers
+  HybridAlgorithm,
+  HybridPrivateKey,
+  // Key types
+  HybridPublicKey,
+  // Identity
+  Identity,
+  KeyExportFormat,
+  KeyRotationResult,
+  PqcPrivateKey,
+  PqcPublicKey,
   // Serialization
   SerializedKey,
+  SignatureAlgorithm,
+  SignedPayload,
+  SignOptions,
+  UpgradedKey,
+  VerifyResult,
 } from './types.js';
+export { constantTimeEqual, randomBytes } from './utils.js';

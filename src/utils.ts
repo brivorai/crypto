@@ -7,7 +7,13 @@
  * @module
  */
 
-import { randomBytes as nobleRandomBytes, concatBytes, bytesToHex, hexToBytes, utf8ToBytes } from '@noble/hashes/utils.js';
+import {
+  bytesToHex,
+  concatBytes,
+  hexToBytes,
+  randomBytes as nobleRandomBytes,
+  utf8ToBytes,
+} from '@noble/hashes/utils.js';
 
 export { concatBytes, bytesToHex, hexToBytes, utf8ToBytes };
 
@@ -94,7 +100,11 @@ export function assertBytes(value: unknown, name: string): asserts value is Uint
  * @param length - Expected length in bytes.
  * @param name - Name for error messages.
  */
-export function assertBytesLength(value: unknown, length: number, name: string): asserts value is Uint8Array {
+export function assertBytesLength(
+  value: unknown,
+  length: number,
+  name: string,
+): asserts value is Uint8Array {
   assertBytes(value, name);
   if (value.length !== length) {
     throw new RangeError(`${name} must be ${length} bytes, got ${value.length}`);
@@ -108,7 +118,10 @@ export function assertBytesLength(value: unknown, length: number, name: string):
  * @param format - Output format: 'raw', 'base64', or 'hex'.
  * @returns Encoded string (or the original Uint8Array for 'raw').
  */
-export function encodeBytes(data: Uint8Array, format: 'raw' | 'base64' | 'hex'): string | Uint8Array {
+export function encodeBytes(
+  data: Uint8Array,
+  format: 'raw' | 'base64' | 'hex',
+): string | Uint8Array {
   switch (format) {
     case 'raw':
       return data;
@@ -132,7 +145,7 @@ export function getSubtleCrypto(): SubtleCrypto {
   if (!subtle) {
     throw new Error(
       '@brivora/crypto requires Web Crypto API (globalThis.crypto.subtle). ' +
-      'Available in Node.js 20+, Deno, Bun, and modern browsers.'
+        'Available in Node.js 20+, Deno, Bun, and modern browsers.',
     );
   }
   return subtle;

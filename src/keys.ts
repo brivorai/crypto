@@ -8,11 +8,11 @@
  * @module
  */
 
-import { sha256 } from '@noble/hashes/sha2.js';
 import { hkdf } from '@noble/hashes/hkdf.js';
-import type { DerivedKey, Identity, KeyRotationResult } from './types.js';
+import { sha256 } from '@noble/hashes/sha2.js';
 import { createIdentity } from './identity.js';
 import { sign } from './sign.js';
+import type { DerivedKey, Identity, KeyRotationResult } from './types.js';
 import { concatBytes, utf8ToBytes } from './utils.js';
 
 /** Domain separator for key derivation. */
@@ -42,7 +42,7 @@ export async function rotateKeys(
   newIdentity?: Identity,
 ): Promise<KeyRotationResult> {
   // Generate new identity if not provided
-  const nextIdentity = newIdentity ?? await createIdentity();
+  const nextIdentity = newIdentity ?? (await createIdentity());
 
   // Create migration proof: sign the new public key fingerprint with the old key
   const migrationData = concatBytes(

@@ -11,6 +11,8 @@
 import { ed25519, x25519 } from '@noble/curves/ed25519.js';
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 import { ml_kem768 } from '@noble/post-quantum/ml-kem.js';
+import { fingerprint } from './hash.js';
+import { sign } from './sign.js';
 import type {
   Ed25519KeyPair,
   HybridPrivateKey,
@@ -18,8 +20,6 @@ import type {
   Identity,
   UpgradedKey,
 } from './types.js';
-import { fingerprint } from './hash.js';
-import { sign } from './sign.js';
 import { assertBytes, concatBytes, constantTimeEqual, utf8ToBytes } from './utils.js';
 
 /**
