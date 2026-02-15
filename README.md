@@ -220,8 +220,4 @@ See [SECURITY.md](./SECURITY.md) for our security policy and responsible disclos
 
 ## License
 
-[AGPL-3.0-or-later](./LICENSE) — Brivora, LLC
-
----
-
-**@brivora/crypto** is the foundation of the [Brivora](https://brivora.dev) ecosystem — the open-source, post-quantum protocol for verifiable privacy and governance.
+[AGPL-3.0-or-later](./LICENSE) — [Brivora, LLC](https://brivora.dev)
